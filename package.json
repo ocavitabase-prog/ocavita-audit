@@ -1,0 +1,27 @@
+{
+  "name": "ocavita-audit",
+  "version": "1.0.0",
+  "description": "Zero-dependency CLI to benchmark live website TTFB, HTML payload, WebP/AVIF image coverage, Schema.org AI-SEO readiness, and direct booking/WhatsApp links.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "ocavita-audit": "./bin/ocavita-audit.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "website-audit",
+    "core-web-vitals",
+    "ttfb",
+    "seo",
+    "schema-org",
+    "conversion-rate-optimization",
+    "cli",
+    "ocavita"
+  ],
+  "homepage": "https://ocavita.com/en/audit",
+  "scripts": {
+    "test": "node --test test/audit.test.mjs"
+  }
+}
