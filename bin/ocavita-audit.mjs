@@ -6,6 +6,7 @@
  */
 
 import dns from 'node:dns/promises';
+import fs from 'node:fs';
 import net from 'node:net';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -117,7 +118,16 @@ export async function auditUrl(rawUrl) {
   return analyzeHtml({ url: res.url || u.toString(), status: res.status, ttfbMs, html, hasMx });
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+const isCliMain = (() => {
+  if (!process.argv[1]) return false;
+  try {
+    return fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url));
+  } catch {
+    return path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+  }
+})();
+
+if (isCliMain) {
   const args = process.argv.slice(2);
   const asJson = args.includes('--json');
   const target = args.find((a) => !a.startsWith('--'));
